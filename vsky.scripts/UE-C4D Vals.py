@@ -8,27 +8,21 @@ With a swift roll from Valdram Arispoga...
 
 """
 
-import c4d, re, math
-ON_MATRIX = False
-def convert_matrix_logic(mode, data):
-    if mode == "c4dtoue":
-        mydata=convert_logic("c4dtoue",data)
-    else:
-        mydata=convert_logic("uetoc4d",data)
-
-    return mydata
+import c4d, math
 
 def convert_logic(mode, data):
     # mode:  "c4dtoue" or "uetoc4d"
     res = {"px": 0.0, "py": 0.0, "pz": 0.0, "rx": 0.0, "ry": 0.0, "rz": 0.0}
 
-    if mode == "c4dtoue": # res UE DATA from C4D
+    if mode == "c4dtoue": # out UE_DATA from C4D_DATA
 
+        # Position
         res["px"] =  data["px"]
+
         res["py"] =  -data["pz"]
         res["pz"] =  data["py"]
 
-        # Rotation # Source HPB > XZY > Mapping to Unreal
+        # Rotation : HPB > Matrix > XZY > UnrealMapping 
         rad_x = c4d.utils.Rad(data["rx"])
         rad_y = c4d.utils.Rad(data["ry"])
         rad_z = c4d.utils.Rad(data["rz"])
@@ -38,19 +32,20 @@ def convert_logic(mode, data):
         converted_rad = c4d.utils.MatrixToHPB(rot_matrix, order= c4d.ROTATIONORDER_XZYGLOBAL )
 
         res["rx"] =  c4d.utils.Deg(converted_rad.x)
-        
         res["ry"] = -c4d.utils.Deg(converted_rad.z)
         res["rz"] = -c4d.utils.Deg(converted_rad.y)
 
-    else: # == 2: res C4D from UE DATA
+
+    else: # == 2:      # out C4D_DATA from UE_DATA
+
+        # Position
         res["px"] =  data["px"]
 
         res["py"] =  data["pz"]
         res["pz"] =  -data["py"]
 
-        # Rotation # Source XYZ > UE_COR > XYZ > HPB 
+        # Rotation : UnrealMapping > XZY > Matrix > HPB 
         x_deg = data["rx"]
-
         z_deg = -data["ry"]
         y_deg = -data["rz"]
         
@@ -59,7 +54,7 @@ def convert_logic(mode, data):
             c4d.utils.Rad(y_deg),
             c4d.utils.Rad(z_deg)
         )
-        print(x_deg,y_deg, z_deg)
+
         rot_matrix = c4d.utils.HPBToMatrix(angles_rad, order=c4d.ROTATIONORDER_XZYGLOBAL)
         converted_rad = c4d.utils.MatrixToHPB(rot_matrix, order=c4d.ROTATIONORDER_DEFAULT)
 
@@ -114,13 +109,6 @@ class OptionsDialog(c4d.gui.GeDialog):
         self.GroupSpace(0, 0)
         self.GroupBorderSpace(14, 14, 14, 14)
 
-
-        #self.GroupBegin(2001, c4d.BFH_SCALEFIT, cols=3, rows=1)
-        #self.AddStaticText(-1, c4d.BFH_SCALEFIT, 0, 0, name="")
-        #self.AddStaticText(-1, c4d.BFH_CENTER, 0, 0, name="Values Convert")
-        #self.AddStaticText(-1, c4d.BFH_SCALEFIT, 0, 0, name="")
-        #self.GroupEnd()
-
         # main start
         self.GroupBegin(2002, c4d.BFH_SCALEFIT, cols=3, rows=1)
         self.GroupSpace(12, 0)
@@ -171,7 +159,7 @@ class OptionsDialog(c4d.gui.GeDialog):
 
 
         # 3
-        wsu = 64
+        ws = 64
         self.GroupBegin(2007, c4d.BFV_SCALEFIT, cols=1, rows=4)
 
         self.GroupBegin(2008, c4d.BFH_SCALEFIT, cols=3, rows=0)
@@ -188,13 +176,13 @@ class OptionsDialog(c4d.gui.GeDialog):
         self.GroupSpace(0, 0)
         self.GroupBorderSpace(0, 0, 0, 5)
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="X ")
-        self.AddEditNumberArrows(self.ID_UE_PX, c4d.BFH_SCALEFIT, initw=wsu)
+        self.AddEditNumberArrows(self.ID_UE_PX, c4d.BFH_SCALEFIT, initw=ws)
 
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="   Y ")
-        self.AddEditNumberArrows(self.ID_UE_PY, c4d.BFH_SCALEFIT, initw=wsu)
+        self.AddEditNumberArrows(self.ID_UE_PY, c4d.BFH_SCALEFIT, initw=ws)
 
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="   Z ")
-        self.AddEditNumberArrows(self.ID_UE_PZ, c4d.BFH_SCALEFIT, initw=wsu)
+        self.AddEditNumberArrows(self.ID_UE_PZ, c4d.BFH_SCALEFIT, initw=ws)
         self.GroupEnd()
 
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="")
@@ -207,11 +195,11 @@ class OptionsDialog(c4d.gui.GeDialog):
         self.GroupBorderSpace(0, 0, 0, 0)
 
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="X ")
-        self.AddEditNumberArrows(self.ID_UE_RX, c4d.BFH_SCALEFIT, initw=wsu)
+        self.AddEditNumberArrows(self.ID_UE_RX, c4d.BFH_SCALEFIT, initw=ws)
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="   Y ")
-        self.AddEditNumberArrows(self.ID_UE_RY, c4d.BFH_SCALEFIT, initw=wsu)
+        self.AddEditNumberArrows(self.ID_UE_RY, c4d.BFH_SCALEFIT, initw=ws)
         self.AddStaticText(-1, c4d.BFH_LEFT, 0, 0, name="   Z ")
-        self.AddEditNumberArrows(self.ID_UE_RZ, c4d.BFH_SCALEFIT, initw=wsu)
+        self.AddEditNumberArrows(self.ID_UE_RZ, c4d.BFH_SCALEFIT, initw=ws)
 
         self.GroupEnd()
 
@@ -283,21 +271,14 @@ class OptionsDialog(c4d.gui.GeDialog):
             if id == self.ID_TO_UE_BTN:
                 self.read_vals_from_gui()
 
-                if ON_MATRIX:
-                    self.ue_data = convert_matrix_logic("c4dtoue", self.c4d_data) # 1 c4d-to-ue, 2 ue-to-c4d
-                else:
-                    self.ue_data = convert_logic("c4dtoue", self.c4d_data) # 1 c4d-to-ue, 2 ue-to-c4d
-
+                self.ue_data = convert_logic("c4dtoue", self.c4d_data)   
 
                 self.fill_vals_data(1)
 
             elif id == self.ID_TO_CD_BTN:
                 self.read_vals_from_gui()
 
-                if ON_MATRIX:
-                    self.c4d_data = convert_matrix_logic("uetoc4d", self.ue_data) # 1 c4d-to-ue, 2 ue-to-c4d
-                else:
-                    self.c4d_data = convert_logic("uetoc4d", self.ue_data) # 1 c4d-to-ue, 2 ue-to-c4d
+                self.c4d_data = convert_logic("uetoc4d", self.ue_data)
 
                 self.fill_vals_data(2)
 
