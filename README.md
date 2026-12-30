@@ -157,7 +157,7 @@ Includes a 2D mode for conversion between projections
 > However, it works fine at exact values of 0% and 100% <br>
 > * The code is open, so feel free to fix it yourself) <br>
 >
-> Есть связная, с этим [заметка](https://aleksandrovskyv.github.io/globe)...
+> * Есть связная, с этим [заметка](https://aleksandrovskyv.github.io/globe)...
 
 <br><br>
 
