@@ -155,7 +155,9 @@ Includes a 2D mode for conversion between projections
 
 >"Deformer Strength" slider from 1% to 99% in "2D Convert" mode has a slight precision error<br>
 > However, it works fine at exact values of 0% and 100% <br>
-> * The code is open, so feel free to fix it yourself)
+> * The code is open, so feel free to fix it yourself) <br><br>
+
+> Если знаком с Houdini, есть [такое](https://aleksandrovskyv.github.io/globe)...
 
 <br><br>
 
