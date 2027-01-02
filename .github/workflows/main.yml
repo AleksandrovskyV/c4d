@@ -120,17 +120,26 @@ jobs:
           }
 
 
-
           # -----------------------------------------------------------------
           # 1. Создание mainpage ("index.html") из корневого README.md
           # -----------------------------------------------------------------
           echo '<!DOCTYPE html><html lang="en-US"><head><meta charset="UTF-8">' > index.html
           echo '<meta name="viewport" content="width=device-width, initial-scale=1">' >> index.html
-          echo '<title>/c4d</title>' >> index.html
-          echo '<meta name="description" content="Scripts & Projects for Cinema 4D">' >> index.html
-          echo '<meta property="og:title" content="/c4d">' >> index.html
-          echo '<meta property="og:description" content="Scripts & Projects for Cinema 4D">' >> index.html
+          echo '<meta name="description" content="Scripts &amp; Projects for Cinema 4D">' >> index.html
+      
+          echo '<meta property="og:title" content="C4D Scripts &amp; Projects">' >> index.html
+          echo '<meta property="og:type" content="website">' >> index.html
+          echo '<meta property="og:description" content="Scripts &amp; Projects for Cinema 4D">' >> index.html
+          echo '<meta property="og:image" content="https://aleksandrovskyv.github.io/content/cover/c4d.jpg">' >> index.html
+
+          echo '<meta name="twitter:card" content="summary_large_image">' >> index.html
+          echo '<meta name="twitter:title" content="C4D Scripts &amp; Projects">' >> index.html
+          echo '<meta name="twitter:description" content="Scripts &amp; Projects for Cinema 4D">' >> index.html
+          echo '<meta name="twitter:image" content="https://aleksandrovskyv.github.io/content/cover/c4d.jpg">' >> index.html
+          echo '<meta name="twitter:site" content="@AleksandrovskyV">' >> index.html
           
+          echo '<title>/c4d</title>' >> index.html
+
           # Замораживаем базовый путь для картинок и ссылок, чтобы они не ломались
           echo '<base href="/c4d/">' >> index.html
 
