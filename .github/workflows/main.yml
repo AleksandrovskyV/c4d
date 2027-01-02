@@ -137,7 +137,9 @@ jobs:
           echo '<meta name="twitter:description" content="Scripts &amp; Projects for Cinema 4D">' >> index.html
           echo '<meta name="twitter:image" content="https://aleksandrovskyv.github.io/content/cover/c4d.jpg">' >> index.html
           echo '<meta name="twitter:site" content="@AleksandrovskyV">' >> index.html
-          
+
+          echo '<link rel="canonical" href="https://vsky.space/c4d">' >> index.html
+
           echo '<title>/c4d</title>' >> index.html
 
           # Замораживаем базовый путь для картинок и ссылок, чтобы они не ломались
